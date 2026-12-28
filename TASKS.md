@@ -13,9 +13,14 @@ Live Git evidence overrides this file if stale.
 | `ORDER-PENDING-MERGE-001` | MERGED / SECURITY HARDENING REQUIRED | #51 | `78c653c133898886b30fbffbd533311ef785eac6` |
 | `ORDER-PENDING-MERGE-SEC-001` | MERGED / RUNTIME ACCEPTANCE NOT REVERIFIED | #52 | `b99ce9c7004ddad3d3b77a277de4486670392023` |
 | `ADMIN-FORM-ALIGNMENT-AUDIT-001` | MERGED / OWNER VISUAL NOT REVERIFIED | #53 | `e454dbd39722abed413a54876f96534e73065d20` |
-| `INVENTORY-001` | OWNER VISUAL PASS / LOCAL ACCEPTANCE + VERCEL VERIFIED / OWNER MERGE GATE / PRODUCTION ROLLOUT PENDING | #54 | not merged |
+| `INVENTORY-001` | MERGED / OWNER VISUAL PASS / LIVE PUBLIC STOCK VERIFIED / SQL RECHECK BLOCKED | #54 | `ce5535abdb44c1d00543e84ad53c28a35a3578a9` |
+| `CUSTOMER-CRM-001` | SOURCE + LOCAL TESTS VERIFIED / OWNER VISUAL & MERGE GATE / NO PRODUCTION MIGRATION | draft PR publication | unmerged |
 
-## Active task — 2026-10-07
+## Active task — 2026-12-28
+
+`CUSTOMER-CRM-001`: approved scope implemented on `task/customer-crm-001`. Build, typecheck, isolated role/RLS SQL and fixture visuals passed; production SQL timed out, CRM schema not applied. Evidence: `_meta/customer-crm-001/validation.md`. Await Owner visual and explicit merge; separately authorize schema/exclusion activation.
+
+## Historical INVENTORY-001 checkpoint — 2026-10-07 (superseded)
 
 `INVENTORY-001`. PostgreSQL acceptance A-H, permissions, retries, atomic rollback and two-session concurrency verified locally; build/TypeScript passed. Public runtime verified with real catalog data and pre-migration NULL compatibility. Sky explicitly stated `Owner visual acceptance: PASS` on 2026-10-07; Owner visual gate satisfied. Agent-observed authenticated Admin coverage and production inventory runtime are not inferred from that statement. Inventory migration NOT applied to production. Evidence: `_meta/inventory-001/validation.md`. Stop at Owner merge gate.
 

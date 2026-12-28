@@ -1,6 +1,13 @@
 # SkyHouse — Next Step
 
-## Current active task — INVENTORY-001 — 2026-10-07
+## Current active task — CUSTOMER-CRM-001 — 2026-12-28
+
+1. Review draft PR and local fixture evidence `_meta/customer-crm-001/validation.md`, desktop/mobile screenshots. Actual authenticated preview is pending; before migration CRM displays a deliberate unavailable message.
+2. Stop at Owner visual/merge gate. No merge, no project-database migration or data mutation by agent.
+3. Separately authorized rollout: restore read access to SQL/migration history, verify inventory evidence and CRM dependencies, run advisors. Confirm historic candidate test orders 4,5,6,7,9,10 with Owner using verified evidence; no automatic marking/deletion. Apply reviewed migration, then separately authorized transaction marking only approved exclusions and enabling `crm_activation`. Until explicit activation no CRM profiles shown.
+4. Read-only live RLS and actual Admin visual acceptance once schema and activation are authorized. Do not save notes or create tests on production without permission; no order read markers.
+
+## Historical active task — INVENTORY-001 — 2026-10-07 (superseded)
 
 1. Wait at explicit Owner merge gate for PR #54 (https://github.com/onlysky17/SkyHouse/pull/54). Sky stated `Owner visual acceptance: PASS` on 2026-10-07; record it as accepted and do not request the same visual approval again. PR is ready for review; implementation/local database acceptance and Vercel deployment are verified. Visual PASS is not a merge instruction.
 2. Preserve local/preview Admin sessions. Local changed Admin is `http://127.0.0.1:5183/admin`; preview https://sky-house-ociw854ay-tiansky1917-7468s-projects.vercel.app/admin opens the application directly without provider login. Agent's own authenticated Admin inspection was not completed; no new login or tested scenario is inferred from Owner's PASS. Source preserves PR #53 alignment.

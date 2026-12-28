@@ -1,6 +1,15 @@
 # SkyHouse — Project State
 
-## Current checkpoint — 2026-10-07
+## Current checkpoint — 2026-12-28
+
+- Live main/origin/main at bootstrap: `ce5535abdb44c1d00543e84ad53c28a35a3578a9` (PR #54 merged), Vercel production READY on exact SHA. Public production alias HTML HTTP 200. No open PR at bootstrap.
+- INVENTORY-001: Owner visual PASS and merged. Historical local PostgreSQL A-H + concurrency remain verified from repository evidence. Prior chat reports deployed migration and controlled production SQL test cases; fresh public REST confirms product #51 (sort_order 12) still stock=8 kg; 110 visible products; anon orders/ledger denied. Live SQL/migration history recheck timed out; current ledger, exact migration history and authenticated workflow unverified. See `_meta/customer-crm-001/validation.md`. No production mutation in current task.
+- Active Owner-authorized task: `CUSTOMER-CRM-001`, branch `task/customer-crm-001` from verified main, isolated cloud checkout. No original Windows WIP accessed or changed.
+- Source implementation: customer identity by normalized phone, searchable history/count/spend, most frequent recorded delivery address, admin-only notes and explicit operator exclusion/activation gate. Source migration only; CRM not deployed in production (public REST 404).
+- Build/typecheck, inventory/client helper tests, actual in-memory PostgreSQL role/RLS/aggregation test and fixture-only headless visual test passed. Actual authenticated preview visual, live SQL/advisors and Owner CRM visual/merge approval pending.
+- Next: draft PR and Owner visual/merge gate. Schema/exclusion activation after separate Owner authorization, not part of this task's production scope.
+
+## Historical checkpoint — 2026-10-07 (superseded)
 
 - Live main / origin/main: `e454dbd39722abed413a54876f96534e73065d20`.
 - PR #53 is MERGED at that actual merge commit, mergedAt `2026-10-07T03:20:04Z`; GitHub Vercel status SUCCESS. Its former merge gate is obsolete. Owner visual acceptance is not inferred from merge.

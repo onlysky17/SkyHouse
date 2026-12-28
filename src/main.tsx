@@ -27,6 +27,7 @@ import './admin-order-ops.css'
 import './track-order.css'
 import './form-alignment.css'
 import './inventory.css'
+import './customer-crm.css'
 
 const root = document.getElementById('root')!
 const isAdmin = location.pathname.startsWith('/admin')
