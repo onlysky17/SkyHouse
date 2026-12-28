@@ -1,5 +1,6 @@
 # SkyHouse — Project State
 
+- Publication: draft PR [#55](https://github.com/onlysky17/SkyHouse/pull/55), open/unmerged; implementation commit `e7209a1949220ee687de7770fefa2a7c009f3a3f` Vercel SUCCESS/READY, [preview Admin](https://sky-house-hoj05k4rq-tiansky1917-7468s-projects.vercel.app/admin). This is deployment evidence only; CRM database and Owner visual/merge gates remain pending.
 ## Current checkpoint — 2026-12-28
 
 - Live main/origin/main at bootstrap: `ce5535abdb44c1d00543e84ad53c28a35a3578a9` (PR #54 merged), Vercel production READY on exact SHA. Public production alias HTML HTTP 200. No open PR at bootstrap.

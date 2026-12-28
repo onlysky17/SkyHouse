@@ -1,5 +1,6 @@
 # SkyHouse — Next Step
 
+- Publication: draft PR [#55](https://github.com/onlysky17/SkyHouse/pull/55), open/unmerged; implementation commit `e7209a1949220ee687de7770fefa2a7c009f3a3f` Vercel SUCCESS/READY, [preview Admin](https://sky-house-hoj05k4rq-tiansky1917-7468s-projects.vercel.app/admin). This is deployment evidence only; CRM database and Owner visual/merge gates remain pending.
 ## Current active task — CUSTOMER-CRM-001 — 2026-12-28
 
 1. Review draft PR and local fixture evidence `_meta/customer-crm-001/validation.md`, desktop/mobile screenshots. Actual authenticated preview is pending; before migration CRM displays a deliberate unavailable message.

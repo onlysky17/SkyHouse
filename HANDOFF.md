@@ -1,5 +1,6 @@
 # SkyHouse — Agent Handoff
 
+- Publication: draft PR [#55](https://github.com/onlysky17/SkyHouse/pull/55), open/unmerged; implementation commit `e7209a1949220ee687de7770fefa2a7c009f3a3f` Vercel SUCCESS/READY, [preview Admin](https://sky-house-hoj05k4rq-tiansky1917-7468s-projects.vercel.app/admin). This is deployment evidence only; CRM database and Owner visual/merge gates remain pending.
 ## Current handoff — CUSTOMER-CRM-001 — 2026-12-28
 
 - Sky owns product/visual/roadmap/merge. Fresh verified cloud clone `/workspace/scratch/7a21d3c3271c/SkyHouse`, source branch `task/customer-crm-001` from main `ce5535abdb44c1d00543e84ad53c28a35a3578a9`. No access to/touch of original Windows WIP. No open PR or duplicate CRM source found at bootstrap.
