@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { supabase, supabaseConfigured } from './lib/supabase'
 import InventoryEditor from './InventoryEditor'
+import CustomerCRM from './CustomerCRM'
 import { InventoryFields, inventoryColumns, isLowStock, isSoldOut, missingInventoryColumns, stockLabel } from './lib/inventory'
 
 type ProductRow = InventoryFields & {
@@ -59,6 +60,8 @@ function storagePathFromPublicUrl(url: string) {
 }
 
 export default function Admin() {
+  const [crmOpen, setCrmOpen] = useState(false)
+  const [crmDirty, setCrmDirty] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [userEmail, setUserEmail] = useState<string | null>(null)
@@ -114,7 +117,7 @@ export default function Admin() {
       const nextEmail = session?.user.email ?? null
       setUserEmail(nextEmail)
       if (nextEmail) loadProducts()
-      else setProducts([])
+      else { setProducts([]); setCrmOpen(false) }
     })
     return () => listener.subscription.unsubscribe()
   }, [])
@@ -365,11 +368,11 @@ export default function Admin() {
   return (
     <main className="adminPage adminDashboard">
       <header className="adminTopbar">
-        <div><div className="adminEyebrow">SKY'S HOUSE</div><b>Quản lý sản phẩm</b></div>
-        <div className="adminUser"><span>{userEmail}</span><button onClick={logout}>Đăng xuất</button></div>
+        <div><div className="adminEyebrow">SKY'S HOUSE</div><b>{crmOpen ? 'Quản lý khách hàng' : 'Quản lý sản phẩm'}</b></div>
+        <div className="adminUser"><span>{userEmail}</span><button type="button" aria-pressed={crmOpen} onClick={() => { if (crmOpen && crmDirty && !window.confirm('Rời hồ sơ khi ghi chú chưa lưu hoặc đang lưu?')) return; setCrmOpen(v => !v) }}>{crmOpen ? 'Sản phẩm' : 'Khách hàng'}</button><button onClick={logout}>Đăng xuất</button></div>
       </header>
 
-      <section className="adminLayout">
+      {crmOpen ? <CustomerCRM key={userEmail} onDirty={setCrmDirty} /> : <section className="adminLayout">
         <aside className="adminList">
           <div className="adminListHead">
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Tìm sản phẩm…" />
@@ -487,7 +490,7 @@ export default function Admin() {
           </div>
           {message && <p className="adminMessage">{message}</p>}
         </form>
-      </section>
+      </section>}
     </main>
   )
 }

@@ -33,3 +33,7 @@ The inventory source migration is `migrations/20261007_inventory_management.sql`
 - Before applying, inspect existing status/item/custom integration usage. Migration blocks new snapshots missing product IDs and direct stock writes; cached callers cannot bypass validation.
 
 Local verification: `node tests/inventory/stock.test.mjs`, then `./tests/inventory/run-local.ps1` in PowerShell 7. SQL tests require the isolated `skyhouse-inventory-001-db` container with label `skyhouse.task=INVENTORY-001` and network `none`; the script refuses other containers. It creates separate local test databases and retains evidence. Storage/auth helper scaffolding is test-only; actual accounting/RLS/locks run in PostgreSQL 17.6.
+
+## CUSTOMER-CRM-001 rollout
+
+Source migration `20261228071111_customer_crm.sql` is not applied; do not apply or activate without explicit Owner approval after merge. The migration creates no test orders and initially exposes no CRM profiles. Use the authenticated private-admin model already in the repository; anonymous and anonymous-auth sessions are excluded. Verify historic test IDs before separately authorizing a transaction inserting exclusions and activating singleton `crm_activation`. Detailed candidate list, privacy constraints, tests, and rollout gates: `_meta/customer-crm-001/validation.md`. Existing inventory migration deployment is corroborated by public REST (stock 8 for #51); SQL/migration history recheck timed out on 2026-12-28. The earlier source-only inventory statement in this README is historical.

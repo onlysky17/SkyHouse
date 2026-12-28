@@ -1,6 +1,14 @@
 # SkyHouse — Agent Handoff
 
-## Current handoff — INVENTORY-001 — 2026-10-07
+- Publication: draft PR [#55](https://github.com/onlysky17/SkyHouse/pull/55), open/unmerged; implementation commit `e7209a1949220ee687de7770fefa2a7c009f3a3f` Vercel SUCCESS/READY, [preview Admin](https://sky-house-hoj05k4rq-tiansky1917-7468s-projects.vercel.app/admin). This is deployment evidence only; CRM database and Owner visual/merge gates remain pending.
+## Current handoff — CUSTOMER-CRM-001 — 2026-12-28
+
+- Sky owns product/visual/roadmap/merge. Fresh verified cloud clone `/workspace/scratch/7a21d3c3271c/SkyHouse`, source branch `task/customer-crm-001` from main `ce5535abdb44c1d00543e84ad53c28a35a3578a9`. No access to/touch of original Windows WIP. No open PR or duplicate CRM source found at bootstrap.
+- Inventory #54 merged, production Vercel same SHA READY and public alias HTTP 200. Public Supabase REST 110 visible products, #51 sort_order 12 stock 8; orders/ledger anonymous reads denied. SQL/migrations timed out; historical post-rollout chat reports not independently replayed. No production write in this task.
+- CRM source + migration + isolated SQL/client/browser evidence: `_meta/customer-crm-001/validation.md`. Fixture visuals at 1440/768/320; deliberately not authenticated preview. New CRM uses existing admin-only auth model and is fail-closed until reviewed exclusion activation.
+- Owner visual and merge gate next, then separately authorize production schema/exclusion activation. Exact procedural steps in NEXT_STEP.md. No test order creation, no auto-merge.
+
+## Historical handoff — INVENTORY-001 — 2026-10-07 (superseded)
 
 - Owner Sky; repo `onlysky17/SkyHouse`; verified original workspace `D:\PRIVATE\APP\SkyHouse`. Original branch/HEAD `task/order-ops-notify-008-runtime-acceptance` / `af71874517eba99604630ecc2a41b360a022cb1e`, with five unrelated tracked document edits, preserved.
 - Actual main/origin/main `e454dbd39722abed413a54876f96534e73065d20`: PR #53 merged, Vercel SUCCESS. No open PR at task start. Prior alignment merge gate is obsolete; visual acceptance is not inferred from merge.
